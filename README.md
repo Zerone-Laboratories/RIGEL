@@ -412,6 +412,7 @@ Before starting the D-Bus server, you can configure custom MCP servers by editin
 
 - Configure the built-in "rigel tools" server (SSE transport)
 - Add external MCP servers like "python-toolbox" (STDIO transport)
+- Add remote MCP servers like "floo" (Streamable HTTP transport)
 - Set up environment variables and command-line arguments
 
 To enable MCP functionality:
@@ -1343,14 +1344,23 @@ default_mcp = MultiServerMCPClient(
                 "PYTHONHOME": ""
             },
             "transport": "stdio"
+        },
+        "floo": {
+            "url": "https://api.getfloo.com/mcp",
+            "transport": "streamable_http",
+            "headers": {
+                "Authorization": "Bearer <your FLOO_KEY>"
+            }
         }
     },
 )
 ```
 
+[Floo](https://getfloo.com/docs/guides/mcp) is a remote MCP server that lets your agent build and run production web apps: hosting, Postgres, auth, scheduled jobs and storage, managed through MCP. The same entry is included as a commented example in `dbus_server.py`, where the header is read from the `FLOO_KEY` environment variable. Set `FLOO_KEY` to your Floo API key (in the environment or `.env`), uncomment the entry, and restart RIGEL: the agent can then create and deploy apps, inspect logs, and set environment variables on Floo through `QueryWithTools`.
+
 #### MCP Transport Types
 
-RIGEL supports two MCP transport methods:
+RIGEL supports three MCP transport methods:
 
 - **SSE (Server-Sent Events)**: For HTTP-based MCP servers
 
@@ -1364,6 +1374,13 @@ RIGEL supports two MCP transport methods:
   "transport": "stdio",
   "command": "/path/to/executable",
   "args": ["arg1", "arg2"]
+  ```
+
+- **Streamable HTTP**: For remote HTTP MCP servers, with optional headers such as an API-key bearer token
+  ```python
+  "transport": "streamable_http",
+  "url": "https://api.getfloo.com/mcp",
+  "headers": {"Authorization": "Bearer <your FLOO_KEY>"}
   ```
 
 #### MCP Server Network Configuration
