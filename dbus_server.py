@@ -1371,6 +1371,18 @@ if __name__ == "__main__":
                 "url": tools_sse_url,
                 "transport": "sse",
             },
+            # "floo": {
+            #     # Floo (https://getfloo.com/docs/guides/mcp) - build and run
+            #     # production web apps with your agent: hosting, Postgres,
+            #     # auth, scheduled jobs and storage, managed through MCP.
+            #     # Set FLOO_KEY to your Floo API key in the environment (or
+            #     # .env) and uncomment this entry to enable it.
+            #     "url": "https://api.getfloo.com/mcp",
+            #     "transport": "streamable_http",
+            #     "headers": {
+            #         "Authorization": f"Bearer {os.environ.get('FLOO_KEY', '')}",
+            #     },
+            # },
         },
     )
     if default_mcp == None:
